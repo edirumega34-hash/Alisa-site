@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alisa ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #ff4e8a, #ff758c, #ff7eb3, #ff9ac2);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    z-index: 2;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4e8a;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+    background: #ff4e8a;
+    color: white;
+}
+
+#noBtn {
+    background: #222;
+    color: white;
+    position: absolute;
+}
+
+/* Letter */
+.letter {
+    background: white;
+    color: #333;
+    width: 80%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="mainContent">
+    <h1>Alisa 💖<br>Will you be my Valentine?</h1>
+    <button id="yesBtn" onclick="yesClicked()">Yes ❤️</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😅</button>
+</div>
+
+<script>
+function moveButton() {
+    const button = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function yesClicked() {
+    document.getElementById("mainContent").innerHTML = `
+        <h1>OMG, you said yes!❤️</h1>
+        <button onclick="openLetter()">Open my letter 💌</button>
+    `;
+}
+
+function openLetter() {
+    document.body.innerHTML = `
+        <div class="letter">
+            <h2>For you, Alisa 💕</h2>
+            <p>
+            Am vrut doar să-ti reamintesc cat de mult insemni pentu mine. Iti multumesc pentu tot ceea ce faci pentru mine zilnic și pentru faptul că ma înţelegi cum nu o face nimeni:<p>
+  
+ <p> Te iubesc!❤️
+            </p>
+            <p>Forever yours,  
+            Edi 💖</p>
+        </div>
+    `;
+}
+
+/* Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
